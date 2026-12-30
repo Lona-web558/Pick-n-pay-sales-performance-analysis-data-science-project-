@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pick n Pay sales dashboard FY2025</title>
+    <meta name="claude:search" content="Independent dashboard of Pick n Pay Group FY2025 published results against FY2024. Coloured KPI cards, segment filter and charts for sales, profit, costs, balance sheet and cash flow.">
+    <style>
+:root {
+        color-scheme: light;
+        --bg: #eef2fb;
+        --card: #fff;
+        --ink: #14213d;
+        --mute: #5b6780;
+        --a: #1666c5;
+        --b: #a9c4ee;
+        box-sizing: border-box;
+        padding: env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)
+    }
+        @media(prefers-color-scheme:dark) {
+:root:not([data-theme=light]) {
+            color-scheme: dark;
+            --bg: #0f1626;
+            --card: #19233a;
+            --ink: #eef2fb;
+            --mute: #a7b3cc;
+            --a: #57a6ff;
+            --b: #3b5586
+        }}
+:root[data-theme=dark] {
+            color-scheme: dark;
+            --bg: #0f1626;
+            --card: #19233a;
+            --ink: #eef2fb;
+            --mute: #a7b3cc;
+            --a: #57a6ff;
+            --b: #3b5586
+        }
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px system-ui,sans-serif
+        }
+        header {
+            background: linear-gradient(90deg,#0b3d91,#4a1d96);
+            color: #fff;
+            padding: 14px
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0 0 4px
+        }
+        main {
+            padding: 12px;
+            max-width: 1000px;
+            margin: auto
+        }
+
+        .bar,.kpis,.grid {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 10px
+        }
+        .bar {
+            grid-template-columns: 1fr 1fr
+        }
+
+        select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--ink);
+            border: 1px solid var(--b)
+        }
+        .kpis {
+            grid-template-columns: repeat(auto-fit,minmax(140px,1fr))
+        }
+
+        .k {
+            border-radius: 10px;
+            padding: 12px;
+            color: #fff
+        }
+
+        .k b {
+            display: block;
+            font-size: 22px;
+            margin: 4px 0
+        }
+        .grid {
+            grid-template-columns: repeat(auto-fit,minmax(290px,1fr))
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 14px
+        }
+
+        h2 {
+            font-size: 15px;
+            margin: 0 0 10px
+        }
+        .r {
+            margin: 9px 0
+        }
+
+        .r div {
+            height: 10px;
+            border-radius: 3px;
+            margin: 3px 0;
+            background: var(--b)
+        }
+
+        .r div.n {
+            background: var(--a)
+        }
+
+        .r div.neg {
+            background: #e0566f
+        }
+
+        .r small {
+            color: var(--mute)
+        }
+        footer {
+            box-sizing: border-box;
+            background-color: blue;
+           color: cyan;
+           font-family: Sans-Serif;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pick n Pay sales dashboard, FY2025</h1>53 weeks to 2 March 2025 vs FY2024. Independent portfolio project.
+    </header>
+    <main><div class="bar">
+        <select id="seg" aria-label="Segment"><option>Group</option><option>Pick n Pay</option><option>Boxer</option></select>
+        <select id="wk" aria-label="Week basis"><option value=" 52w">52 weeks vs 52</option><option value="">As reported (53 weeks)</option></select>
+    </div>
+        <div class="kpis" id="k"></div>
+        <div class="grid" id="g"></div>
+        <small>Source: Pick n Pay FY2025 annual financial statements. Segment, balance sheet and cash flow figures are as reported.</small></main>
+    <footer>
+        <p>
+            © 2026 Created by Lona Matshingana in the Republic of South Africa
+        </p>
+    </footer>
+    <script>
+        const D = [["Group", "Turnover", "FY2025", 118610], ["Group", "Turnover 52w", "FY2025", 115920], ["Group", "Gross profit", "FY2025", 21764], ["Group", "Other income", "FY2025", 2949], ["Group", "Trading expenses", "FY2025", -22954], ["Group", "Trading profit", "FY2025", 1759], ["Group", "Loss for the period", "FY2025", -651], ["Pick n Pay", "Turnover", "FY2025", 76266], ["Pick n Pay", "Turnover 52w", "FY2025", 74616], ["Pick n Pay", "Gross profit", "FY2025", 12711], ["Pick n Pay", "Trading profit", "FY2025", -549], ["Boxer", "Turnover", "FY2025", 42344], ["Boxer", "Turnover 52w", "FY2025", 41304], ["Boxer", "Gross profit", "FY2025", 9053], ["Boxer", "Trading profit", "FY2025", 2308], ["Costs", "Employee", "FY2025", -9516], ["Costs", "Occupancy", "FY2025", -3460], ["Costs", "Operations", "FY2025", -6217], ["Costs", "Merchandising and admin", "FY2025", -3557], ["Costs", "Credit loss allowance", "FY2025", -204], ["Balance", "Inventory", "FY2025", 10598], ["Balance", "Cash", "FY2025", 5328], ["Balance", "Total assets", "FY2025", 46807], ["Balance", "Total equity", "FY2025", 10965], ["Balance", "Gross debt", "FY2025", -1150], ["Cash flow", "Operating activities", "FY2025", 2142], ["Cash flow", "Investing activities", "FY2025", -1063], ["Cash flow", "Financing activities", "FY2025", 3744], ["Group", "Turnover", "FY2024", 112295], ["Group", "Turnover 52w", "FY2024", 112295], ["Group", "Gross profit", "FY2024", 20280], ["Group", "Other income", "FY2024", 2643], ["Group", "Trading expenses", "FY2024", -22518], ["Group", "Trading profit", "FY2024", 405], ["Group", "Loss for the period", "FY2024", -3301], ["Pick n Pay", "Turnover", "FY2024", 74876], ["Pick n Pay", "Turnover 52w", "FY2024", 74876], ["Pick n Pay", "Gross profit", "FY2024", 12359], ["Pick n Pay", "Trading profit", "FY2024", -1523], ["Boxer", "Turnover", "FY2024", 37419], ["Boxer", "Turnover 52w", "FY2024", 37419], ["Boxer", "Gross profit", "FY2024", 7921], ["Boxer", "Trading profit", "FY2024", 1928], ["Costs", "Employee", "FY2024", -9000], ["Costs", "Occupancy", "FY2024", -3408], ["Costs", "Operations", "FY2024", -6118], ["Costs", "Merchandising and admin", "FY2024", -3358], ["Costs", "Credit loss allowance", "FY2024", -634], ["Balance", "Inventory", "FY2024", 10187], ["Balance", "Cash", "FY2024", 5383], ["Balance", "Total assets", "FY2024", 46910], ["Balance", "Total equity", "FY2024", -293], ["Balance", "Gross debt", "FY2024", -11445], ["Cash flow", "Operating activities", "FY2024", 2481], ["Cash flow", "Investing activities", "FY2024", -2349], ["Cash flow", "Financing activities", "FY2024", 877]];
+        const v = (s, i, y)=>D.find(d => d[0] == s && d[1] == i && d[2] == 'FY20'+y)[3];
+        const R = n=>(n < 0?'−': '')+'R'+(Math.abs(n) >= 1000?(Math.abs(n)/1000).toFixed(1)+'bn': Math.abs(n)+'m');
+        function chart(title, rows) {
+            const max = Math.max(...rows.flatMap(r => [Math.abs(r[1]), Math.abs(r[2])]));
+            const bar = (x, c)=>`<div class="${x < 0?'neg': c}" style="width:${Math.abs(x)/max*100}%"></div>`;
+            return `<section><h2>${title}</h2>${rows.map(r => `<p class="r">${r[0]}${bar(r[1], '')}${bar(r[2], 'n')}<small>FY24 ${R(r[1])}, FY25 ${R(r[2])}</small></p>`).join('')}</section>`
+        }
+        function draw() {
+            const s = seg.value,
+            w = wk.value,
+            T = y=>v(s, 'Turnover'+(y == 25?w: ''), y),
+            P = y=>v(s, 'Trading profit', y);
+            const m = (x, y)=>(x/v(s, 'Turnover', y)*100);
+            const G = m(v(s, 'Gross profit', 25), 25),
+            M = m(P(25), 25);
+            k.innerHTML = [['Turnover',
+                R(T(25)),
+                ((T(25)/T(24)-1)*100).toFixed(1)+'% change',
+                '#5b2bb5'],
+                ['Gross margin',
+                    G.toFixed(1)+'%',
+                    'FY24 '+m(v(s, 'Gross profit', 24), 24).toFixed(1)+'%',
+                    '#1459a8'],
+                ['Trading profit',
+                    R(P(25)),
+                    'FY24 '+R(P(24)),
+                    '#0f7a70'],
+                ['Trading margin',
+                    M.toFixed(1)+'%',
+                    'FY24 '+m(P(24), 24).toFixed(1)+'%',
+                    '#b8375a']].map(c => `<div class="k" style="background:${c[3]}">${c[0]}<b>${c[1]}</b>${c[2]}</div>`).join('');
+            const rows = (sec, items)=>items.map(i => [i, v(sec, i, 24), v(sec, i, 25)]);
+            g.innerHTML = chart('Turnover by segment', ['Pick n Pay', 'Boxer'].map(x => [x, v(x, 'Turnover', 24), v(x, 'Turnover'+w, 25)]))
+            +chart('Trading profit by segment', ['Pick n Pay', 'Boxer'].map(x => [x, v(x, 'Trading profit', 24), v(x, 'Trading profit', 25)]))
+            +chart('Group trading costs', ['Employee', 'Occupancy', 'Operations', 'Merchandising and admin', 'Credit loss allowance'].map(i => [i, -v('Costs', i, 24), -v('Costs', i, 25)]))
+            +chart('Group balance sheet', rows('Balance', ['Inventory', 'Cash', 'Total equity', 'Gross debt']))
+            +chart('Group cash flow', rows('Cash flow', ['Operating activities', 'Investing activities', 'Financing activities']))}
+        seg.onchange = wk.onchange = draw; draw();
+    </script>
+</body>
+</html>

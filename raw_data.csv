@@ -1,0 +1,29 @@
+section;item;FY2025;FY2024;source
+Group;Turnover;118 610;112 295;005547
+Group;Turnover 52w;115 920;112 295;005413
+Group;Gross profit;21 764;20 280;005547
+Group;Other income;2 949;2 643;005547
+Group;Trading expenses;(22 954);(22 518);005547
+Group;Trading profit;1 759;405;005547
+Group;Loss for the period;(651);(3 301);005547
+Pick n Pay;Turnover;76 266;74 876;005458
+Pick n Pay;Turnover 52w;74 616;74 876;005413
+Pick n Pay;Gross profit;12 711;12 359;005458
+Pick n Pay;Trading profit;(549);(1 523);005458
+Boxer;Turnover;42 344;37 419;005458
+Boxer;Turnover 52w;41 304;37 419;005413
+Boxer;Gross profit;9 053;7 921;derived: Group less Pick n Pay
+Boxer;Trading profit;2 308;1 928;005458
+Costs;Employee;(9 516);(9 000);005547
+Costs;Occupancy;(3 460);(3 408);005547
+Costs;Operations;(6 217);(6 118);005547
+Costs;Merchandising and admin;(3 557);(3 358);005547
+Costs;Credit loss allowance;(204);(634);005547
+Balance;Inventory;10 598;10 187;005614
+Balance;Cash;5 328;5 383;005614
+Balance;Total assets;46 807;46 910;005614
+Balance;Total equity;10 965;(293);005614
+Balance;Gross debt;(1 150);(11 445);005509
+Cash flow;Operating activities;2 142;2 481;005624
+Cash flow;Investing activities;(1 063);(2 349);005624
+Cash flow;Financing activities;3 744;877;005624
