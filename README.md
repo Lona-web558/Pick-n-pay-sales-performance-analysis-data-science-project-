@@ -59,3 +59,11 @@ pip install pandas openpyxl
 python pipeline.py
 ```
 This reads `raw_data.csv`, `queries.sql` and `template.html`, then writes `pnp.db`, `pnp_fy2025.xlsx` and `dashboard.html`. It overwrites the last two, so make design changes in `template.html`. Open `dashboard.html` in a browser.
+
+## Modelling
+
+A driver-based scenario model estimates FY2026 trading profit from sales growth, gross margin and expense growth. 
+
+The model is under evaluation, it hasn't been tested against real world figures. 
+
+
